@@ -10,7 +10,7 @@ class BlocCounterScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => CounterBloc(),
       child: const BlocCounterView()
-      );
+    );
   }
 }
 
@@ -19,32 +19,32 @@ class BlocCounterView extends StatelessWidget {
     super.key,
   });
 
-  void increaseCounterBy(BuildContext context, [ int value = 1]){
+  void increaseCounterBy( BuildContext context, [ int value = 1 ]) {
     // context.read<CounterBloc>()
-    // .add(CounterIncreased(value));
+    //   .add( CounterIncreased(value) );
     context.read<CounterBloc>()
       .increaseBy(value);
   }
-  
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: context.select(
-          (CounterBloc counterBloc) => Text('Bloc Counter ${ counterBloc.state.transactionCount }')
+          (CounterBloc bloc) => Text('Bloc Counter ${ bloc.state.transactionCount }')
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_outlined),
-            onPressed: () => context.read<CounterBloc>().resetCounter(),
+            onPressed: () => context.read<CounterBloc>().resetCounter(), 
+            icon: const Icon( Icons.refresh_outlined )
           )
         ],
       ),
       body: Center(
         child: context.select(
-          (CounterBloc counterBloc)=> Text('Counter value: ${counterBloc.state.counter}')
-        )
+          ( CounterBloc counterBloc) => Text('Counter value: ${ counterBloc.state.counter }')
+        ),
       ),
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
@@ -52,22 +52,25 @@ class BlocCounterView extends StatelessWidget {
           FloatingActionButton(
             heroTag: '1',
             child: const Text('+3'),
-            onPressed: () => increaseCounterBy(context,3)
+            onPressed: () => increaseCounterBy(context, 3)
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 15,),
+
           FloatingActionButton(
             heroTag: '2',
             child: const Text('+2'),
-            onPressed: () => increaseCounterBy(context,2)
+            onPressed: () => increaseCounterBy(context, 2)
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 15,),
+
           FloatingActionButton(
             heroTag: '3',
             child: const Text('+1'),
             onPressed: () => increaseCounterBy(context)
           ),
+
         ],
-      ),
+      )
     );
   }
 }
