@@ -12,6 +12,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/cubits',
       builder: (context, state) => CubitCounterScreen(),
+    ),
+    GoRoute(
+      path: '/counter-bloc',
+      builder: (context, state) => BlocCounterScreen(),
     )
   ]
 );
