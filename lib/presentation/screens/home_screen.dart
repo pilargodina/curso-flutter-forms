@@ -23,10 +23,16 @@ class HomeScreen extends StatelessWidget {
             trailing: const Icon (Icons.arrow_forward_ios_outlined),
             onTap: ()=>context.push('/counter-bloc'),
           ),
-
           const Padding(
             padding: const EdgeInsetsGeometry.symmetric(horizontal: 10),
             child: Divider(),
+          ),
+
+          ListTile(
+            title: const Text('Nuevo Usuario'),
+            subtitle: const Text('Manejo de formularios'),
+            trailing: const Icon (Icons.arrow_forward_ios_outlined),
+            onTap: ()=>context.push('/new-user'),
           ),
         ]
       )
