@@ -14,6 +14,13 @@ class Password extends FormzInput<String, PasswordError> {
   // ignore: use_super_parameters
   const Password.dirty(String value) : super.dirty(value);
 
+  String? get errorMessage {
+    if ( isValid || isPure) return null;
+    if(displayError == PasswordError.empty) return 'Campo requerido';
+    if(displayError == PasswordError.length) return 'Mas de 6 caracteres';
+    return null;
+  }
+
   // Override validator to handle validating a given input value.
   @override
   PasswordError? validator(String value) {

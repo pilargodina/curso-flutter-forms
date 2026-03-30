@@ -59,29 +59,14 @@ class _RegisterForm extends StatelessWidget {
           CustomTextFormField(
             label: 'Nombre de usuario',
             onChanged: registerCubit.usernameChanged,
-            errorMessage: username.isPure || username.isValid
-            ? null
-            : 'Usuario no valido',
+            errorMessage: username.errorMessage,
           ),
           const SizedBox(height: 10),
           
           CustomTextFormField(
             label: 'Correo electronico',
-            onChanged: (value){
-              registerCubit.emailChanged(value); 
-            },
-            validator: (value){
-              if(value == null || value.isEmpty) return 'Campo requerido';
-              if(value.trim().isEmpty) return 'Campo requerido';
-
-              final emailRegExp = RegExp(
-                r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-              );
-
-              if(!emailRegExp.hasMatch(value)) return 'No tiene formato de email';
-
-              return null;
-            }
+            onChanged: registerCubit.emailChanged,
+            errorMessage: registerCubit.state.email.errorMessage,
           ),
 
           const SizedBox(height: 10),
@@ -89,16 +74,8 @@ class _RegisterForm extends StatelessWidget {
           CustomTextFormField(
             label: 'Contrasena',
             obscureText: true,
-            onChanged: (value){
-              registerCubit.passwordChanged(value); 
-            },
-            validator: (value){
-              if(value == null || value.isEmpty) return 'Campo requerido';
-              if(value.trim().isEmpty) return 'Campo requerido';
-              if(value.length<6) return 'Mas de 6 letras';
-
-              return null;
-            }
+            onChanged: registerCubit.passwordChanged,
+            errorMessage: password.errorMessage,
           ),
 
           const SizedBox(height: 20),

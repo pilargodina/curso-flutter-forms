@@ -14,6 +14,13 @@ class Username extends FormzInput<String, UsernameError> {
   // ignore: use_super_parameters
   const Username.dirty(String value) : super.dirty(value);
 
+  String? get errorMessage {
+    if ( isValid || isPure) return null;
+    if(displayError == UsernameError.empty) return 'Campo requerido';
+    if(displayError == UsernameError.length) return 'Mas de 6 caracteres';
+    return null;
+  }
+
   // Override validator to handle validating a given input value.
   @override
   UsernameError? validator(String value) {

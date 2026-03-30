@@ -7,14 +7,14 @@ enum FormStatus{invalid, valid, validating, posting}
   final FormStatus formStatus;
   final bool isValid;
   final Username username;
-  final String email;
+  final Email email;
   final Password password;
 
   const RegisterFormState({
     this.formStatus = FormStatus.invalid, 
     this.isValid = false,
     this.username = const Username.pure(), 
-    this.email = '', 
+    this.email = const Email.pure(), 
     this.password = const Password.pure()
   });
 
@@ -22,7 +22,7 @@ enum FormStatus{invalid, valid, validating, posting}
     FormStatus? formStatus,
     bool? isValid,
     Username? username,
-    String? email,
+    Email? email,
     Password? password
   }) {
     return RegisterFormState(
